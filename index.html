@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mi Gimnasio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mi Gimnasio</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--surface:#fff;--ink:#17191d;--muted:#858b96;--line:#e9ebef;--accent:#2563eb;--accent-soft:#edf3ff;--green:#16865b;--shadow:0 8px 26px rgba(24,34,52,.045)}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(92px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:auto;padding:22px 18px 34px}.top{display:flex;justify-content:space-between;align-items:center;margin:5px 1px 22px}.eyebrow{font-size:11px;letter-spacing:1.35px;text-transform:uppercase;color:var(--muted);font-weight:700}.brand{font-size:27px;font-weight:800;letter-spacing:-1.1px;margin-top:3px}.avatar{width:42px;height:42px;border-radius:15px;background:#eaf0fb;color:var(--accent);display:grid;place-items:center;font-size:19px;font-weight:800}
+.hero{background:#fff;border:1px solid var(--line);border-radius:23px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}.hero-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.hero h1{font-size:23px;letter-spacing:-.7px;margin:5px 0 5px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}.goal-chip{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:7px 10px;border-radius:20px;white-space:nowrap;font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.card,.metric-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.metric-card{padding:14px 12px}.metric-label{font-size:11px;color:var(--muted);font-weight:650}.metric{font-size:25px;font-weight:800;letter-spacing:-.8px;margin:6px 0 1px;font-variant-numeric:tabular-nums}.unit{font-size:11px;color:var(--muted)}.card{padding:17px}.goal-card{margin-bottom:16px}.section-kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);font-weight:750;margin-bottom:12px}.goal-line{margin:12px 0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}.row b{font-weight:700}.muted,.sub,.hint{color:var(--muted)}.progress{height:6px;background:#edf0f4;border-radius:10px;overflow:hidden;margin:8px 0 0}.progress span{display:block;height:100%;background:var(--accent);width:0;border-radius:10px;transition:width .25s}.goal-foot{font-size:11px;color:var(--muted);line-height:1.45;margin-top:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#eceedf;padding:4px;border-radius:14px;margin:18px 0 14px}.tab{border:0;background:transparent;color:#777e89;border-radius:11px;padding:11px 6px;font-weight:700;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,50,.07)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 16px}.day,button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:11px 7px;font-weight:700;font-size:12px}.day.active{background:var(--accent);border-color:var(--accent);color:white}.section{display:none}.section.active{display:block}h2{font-size:18px;letter-spacing:-.4px;margin:5px 0}.sub{font-size:12px;margin:4px 0 13px}.exercise{padding:14px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}.ex-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:750;font-size:13px}.target{font-size:11px;color:var(--muted);white-space:nowrap;font-weight:600}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}label{font-size:11px;color:var(--muted);display:block;font-weight:650}input,textarea{width:100%;margin-top:6px;border:1px solid #e4e7ec;background:#fafbfc;color:var(--ink);border-radius:11px;padding:12px;font-size:16px;min-width:0;outline:none}input:focus,textarea:focus{border-color:#9bb8f5;box-shadow:0 0 0 3px #edf3ff}textarea{resize:vertical}.primary{background:var(--accent);color:#fff;border:0;width:100%;padding:14px;border-radius:13px;font-size:14px;font-weight:800;margin-top:13px;box-shadow:0 5px 13px rgba(37,99,235,.16)}.secondary{width:100%;margin-top:9px;background:#fff}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.history-item{padding:13px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.5}.history-item:first-child{border-top:0}.smallbtn{padding:7px 10px;font-size:11px;margin-top:8px}.hint{font-size:11px;line-height:1.5;margin-top:10px}.notice{background:#f0f5ff;border:1px solid #e1eaff;color:#3d5d92;padding:13px 14px;border-radius:14px;font-size:11px;line-height:1.5;margin:15px 0}
+.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 18px calc(9px + env(safe-area-inset-bottom));display:none;grid-template-columns:repeat(3,1fr);gap:8px}.bottom-nav button{border:0;background:transparent;color:#9298a2;font-size:10px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:4px}.bottom-nav button.active{color:var(--accent)}.nav-icon{font-size:19px;line-height:1}
+@media(max-width:520px){main{padding:19px 15px 25px}.bottom-nav{display:grid}.tabs{display:none}.brand{font-size:25px}.hero{padding:18px}.metric-card{padding:12px 10px}.metric{font-size:23px}.formgrid{gap:6px}.formgrid input{padding:10px 7px;font-size:15px}}
+@media(min-width:600px){main{padding-top:30px}.metrics{gap:12px}.hero{padding:25px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">Tu progreso, en un solo lugar</div><div class="brand">Mi Gimnasio</div></div><div class="avatar">M</div></header>
+<div class="hero"><div class="hero-top"><div><div class="eyebrow">Resumen personal</div><h1>Constancia antes que prisa.</h1><p>Entrena, registra y observa cómo avanzas semana a semana.</p></div><div class="goal-chip">OBJETIVO 2027</div></div></div>
+<div class="metrics">
+ <div class="metric-card"><div class="metric-label">PESO</div><div class="metric" id="mWeight">83</div><div class="unit">kg</div></div>
+ <div class="metric-card"><div class="metric-label">CINTURA</div><div class="metric" id="mWaist">93</div><div class="unit">cm</div></div>
+ <div class="metric-card"><div class="metric-label">BRAZO</div><div class="metric" id="mArm">39</div><div class="unit">cm</div></div>
+</div>
+<div class="card goal-card">
+ <div class="section-kicker">Tus objetivos</div>
+ <div class="goal-line"><div class="row"><b>Cintura</b><span id="waistPct" class="muted">0%</span></div><div class="progress"><span id="waistBar"></span></div></div>
+ <div class="goal-line"><div class="row"><b>Brazo</b><span id="armPct" class="muted">0%</span></div><div class="progress"><span id="armBar"></span></div></div>
+ <div class="goal-foot">Mantener el peso entre 82–84 kg · Cintura: 89 cm · Brazo: 41 cm</div>
+</div>
+<nav class="tabs"><button class="tab active" data-tab="training">Entrenamiento</button><button class="tab" data-tab="measurements">Medidas</button><button class="tab" data-tab="history">Historial</button></nav>
+<section id="training" class="section active">
+ <div class="section-kicker">Plan semanal</div>
+ <div class="days"><button class="day active" data-day="mon">Lun</button><button class="day" data-day="tue">Mar</button><button class="day" data-day="thu">Jue</button><button class="day" data-day="fri">Vie</button></div>
+ <h2 id="dayTitle">Superior – Fuerza</h2><div class="sub" id="dayDesc">Pecho, espalda y brazos · aprox. 45 min</div>
+ <div class="card" id="exerciseList"></div>
+ <div class="card" style="margin-top:11px"><label>Notas de la sesión<textarea id="sessionNote" rows="2" placeholder="Sensaciones, molestias, progresos..."></textarea></label><button class="primary" id="saveWorkout">Guardar entrenamiento</button><div class="hint" id="workoutMsg" role="status"></div></div>
+</section>
+<section id="measurements" class="section">
+ <div class="card"><div class="section-kicker">Seguimiento corporal</div><h2>Registrar medidas</h2><div class="sub">Intenta medir en condiciones similares cada semana.</div>
+ <label>Fecha<input id="measureDate" type="date"></label>
+ <div class="formgrid"><label>Peso (kg)<input id="weight" type="number" step=".1" value="83"></label><label>Cintura (cm)<input id="waist" type="number" step=".1" value="93"></label><label>Brazo (cm)<input id="arm" type="number" step=".1" value="39"></label></div>
+ <label style="margin-top:10px">Notas<input id="measureNote" placeholder="Ej. en ayunas, brazo en frío"></label>
+ <button class="primary" id="saveMeasure">Guardar medidas</button><div class="hint" id="measureMsg" role="status"></div></div>
+ <div class="card" style="margin-top:11px"><div class="section-kicker">Evolución</div><div id="measureTable" class="hint">Guarda tus medidas para ver la evolución.</div></div>
+</section>
+<section id="history" class="section">
+ <div class="card"><div class="row"><h2>Entrenamientos</h2><span class="muted" id="sessionCount">0 sesiones</span></div><div id="workoutHistory" class="hint">Todavía no hay sesiones.</div></div>
+ <div class="card" style="margin-top:11px"><h2>Medidas anteriores</h2><div id="metricHistory" class="hint">Todavía no hay registros.</div></div>
+ <button class="secondary" id="exportBtn">Exportar datos CSV</button><button class="secondary" id="backupBtn">Descargar copia completa JSON</button>
+ <label style="margin-top:12px">Restaurar copia JSON<input type="file" id="restoreFile" accept=".json,application/json"></label>
+ <div class="hint">Tus datos se guardan en este dispositivo/navegador. Descarga una copia periódicamente para conservarlos.</div>
+</section>
+<div class="notice">Consejo de entrenamiento: registra el peso y las repeticiones reales. Si el hombro molesta, no fuerces el movimiento y utiliza solo variantes indoloras.</div>
+</main>
+<nav class="bottom-nav"><button class="active" data-tab="training"><span class="nav-icon">⌁</span>Rutina</button><button data-tab="measurements"><span class="nav-icon">◎</span>Medidas</button><button data-tab="history"><span class="nav-icon">↗</span>Historial</button></nav>
+<script>
+const KEY='mi-gimnasio-v1';
+const routines={
+ mon:{title:'Superior – Fuerza',desc:'Pecho, espalda y brazos',items:[['Press banca','3','5–6'],['Dominadas','3','6–8'],['Remo con barra','3','6–8'],['Press inclinado mancuernas','2','8'],['Curl bíceps barra','3','6–8'],['Press cerrado','2','6–8']]},
+ tue:{title:'Inferior – Fuerza',desc:'Piernas y abdomen',items:[['Sentadilla','3','5–6'],['Peso muerto rumano','3','6–8'],['Prensa','2','8–10'],['Curl femoral','2','8–10'],['Gemelos','2','12–15'],['Crunch en polea','2','12–15']]},
+ thu:{title:'Superior – Hipertrofia',desc:'Pecho, espalda, hombros y brazos',items:[['Press inclinado mancuernas','3','10–12'],['Jalón al pecho','3','10–12'],['Remo polea','2','10–12'],['Elevaciones laterales','2','15–20'],['Curl inclinado','3','10–12'],['Curl martillo','2','12–15'],['Extensión tríceps cuerda','3','10–15'],['Extensión tríceps sobre cabeza','2','12–15']]},
+ fri:{title:'Inferior – Hipertrofia',desc:'Piernas, glúteos y abdomen',items:[['Sentadilla búlgara','3','10–12'],['Hip thrust','3','10–12'],['Extensión cuádriceps','2','12–15'],['Curl femoral','3','12–15'],['Gemelos','3','15–20'],['Elevaciones de rodillas','3','12–15']]}
+};
+let state={workouts:[],measurements:[]};try{state={...state,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let day='mon';const $=id=>document.getElementById(id);const today=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+$('measureDate').value=today();
+function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
+function latest(){return state.measurements.length?state.measurements[state.measurements.length-1]:{weight:83,waist:93,arm:39}}
+function updateStats(){let m=latest();$('mWeight').textContent=m.weight;$('mWaist').textContent=m.waist;$('mArm').textContent=m.arm;let wp=Math.max(0,Math.min(100,(93-m.waist)/4*100)),ap=Math.max(0,Math.min(100,(m.arm-39)/2*100));$('waistPct').textContent=Math.round(wp)+'%';$('armPct').textContent=Math.round(ap)+'%';$('waistBar').style.width=wp+'%';$('armBar').style.width=ap+'%'}
+function renderDay(){let r=routines[day];$('dayTitle').textContent=r.title;$('dayDesc').textContent=r.desc+' · aprox. 45 min';document.querySelectorAll('[data-day]').forEach(b=>b.classList.toggle('active',b.dataset.day===day));$('exerciseList').innerHTML=r.items.map((it,i)=>`<div class="exercise"><div class="ex-head"><span>${it[0]}</span><span class="target">${it[1]} series · ${it[2]} reps</span></div><div class="fields"><label>Peso utilizado (kg)<input type="number" min="0" step=".5" inputmode="decimal" placeholder="Ej. 40" data-weight="${i}"></label><label>Repeticiones realizadas<input type="text" placeholder="10, 10, 9" data-reps="${i}"></label></div></div>`).join('');let prev=state.workouts.find(w=>w.day===day);if(prev){prev.entries.forEach((e,i)=>{let a=document.querySelector(`[data-weight="${i}"]`),b=document.querySelector(`[data-reps="${i}"]`);if(a)a.value=e.weight||'';if(b)b.value=e.reps||''})}}
+document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{day=b.dataset.day;renderDay()}));
+function changeTab(tab){document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===tab));if(tab==='history')renderHistory();if(tab==='measurements')renderMeasures();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>changeTab(b.dataset.tab)));
+$('saveWorkout').addEventListener('click',()=>{let entries=routines[day].items.map((it,i)=>({name:it[0],weight:document.querySelector(`[data-weight="${i}"]`).value,reps:document.querySelector(`[data-reps="${i}"]`).value}));if(!entries.some(e=>e.weight||e.reps)){$('workoutMsg').textContent='Introduce al menos un peso o repetición.';return}state.workouts.unshift({date:today(),day,title:routines[day].title,entries,note:$('sessionNote').value});try{persist();$('workoutMsg').textContent='Entrenamiento guardado correctamente.'}catch(e){$('workoutMsg').textContent='No se pudo guardar. Exporta una copia o libera espacio.'}});
+$('saveMeasure').addEventListener('click',()=>{let m={date:$('measureDate').value||today(),weight:Number($('weight').value),waist:Number($('waist').value),arm:Number($('arm').value),note:$('measureNote').value};if(!m.weight||!m.waist||!m.arm||m.weight<30||m.weight>300||m.waist<40||m.waist>200||m.arm<10||m.arm>80){$('measureMsg').textContent='Revisa las medidas introducidas.';return}state.measurements.push(m);state.measurements.sort((a,b)=>a.date.localeCompare(b.date));try{persist();updateStats();renderMeasures();$('measureMsg').textContent='Medidas guardadas correctamente.'}catch(e){$('measureMsg').textContent='No se pudieron guardar.'}});
+function renderMeasures(){let html=state.measurements.slice().reverse().map(m=>`<div class="history-item">${m.date} · ${m.weight} kg · cintura ${m.waist} cm · brazo ${m.arm} cm${m.note?' · '+m.note:''}</div>`).join('');$('measureTable').innerHTML=html||'Guarda tus medidas para ver la evolución.'}
+function renderHistory(){$('sessionCount').textContent=state.workouts.length+' sesiones';$('workoutHistory').innerHTML=state.workouts.slice(0,40).map((w,i)=>`<div class="history-item"><b>${w.title}</b><br><span class="muted">${w.date}</span>${w.entries.map(e=>`<div class="row" style="margin-top:5px"><span>${e.name}</span><span>${e.weight||'—'} kg · ${e.reps||'—'} reps</span></div>`).join('')}${w.note?`<div class="hint">${w.note}</div>`:''}<button class="smallbtn" data-delete="${i}">Eliminar</button></div>`).join('')||'Todavía no hay sesiones.';$('metricHistory').innerHTML=state.measurements.slice().reverse().map(m=>`<div class="history-item">${m.date}: ${m.weight} kg · ${m.waist} cm cintura · ${m.arm} cm brazo</div>`).join('')||'Todavía no hay registros.';document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{if(confirm('¿Eliminar esta sesión?')){state.workouts.splice(Number(b.dataset.delete),1);persist();renderHistory()}}))}
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportBtn').addEventListener('click',()=>{let rows=[['tipo','fecha','dia','ejercicio','peso_kg','repeticiones','peso_corporal','cintura_cm','brazo_cm','notas']];state.workouts.forEach(w=>w.entries.forEach(e=>rows.push(['entrenamiento',w.date,w.title,e.name,e.weight,e.reps,'','','',w.note])));state.measurements.forEach(m=>rows.push(['medidas',m.date,'','','','',m.weight,m.waist,m.arm,m.note]));download('mi-gimnasio-progreso.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'text/csv;charset=utf-8')});
+$('backupBtn').addEventListener('click',()=>download('copia-mi-gimnasio.json',JSON.stringify(state,null,2),'application/json'));
+$('restoreFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data.workouts)||!Array.isArray(data.measurements))throw Error();if(confirm('¿Reemplazar los datos actuales con esta copia?')){state=data;persist();updateStats();renderHistory();renderMeasures();alert('Copia restaurada.')}}catch(err){alert('El archivo no parece una copia válida de Mi Gimnasio.')}e.target.value=''});
+updateStats();renderDay();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

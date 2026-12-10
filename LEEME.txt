@@ -1,0 +1,10 @@
+ACTUALIZACIÓN MINIMALISTA — MI GIMNASIO
+
+1. Descomprime este ZIP.
+2. En tu repositorio de GitHub avent83/Mi-gimnasio, sustituye los archivos por los de esta carpeta.
+3. Confirma los cambios (Commit changes) y espera a que GitHub Pages publique la actualización.
+4. En el iPhone, cierra Mi Gimnasio y vuelve a abrirla. Si no cambia, espera un minuto y recarga la web desde Safari.
+
+IMPORTANTE SOBRE TUS DATOS:
+Esta versión conserva la misma clave de almacenamiento local (mi-gimnasio-v1), por lo que mantiene los entrenamientos y medidas que ya guardaste en ese navegador/dispositivo. Aun así, antes de actualizar, es recomendable descargar una copia JSON desde Historial.
+Los datos siguen guardándose localmente; no hay sincronización en la nube.
